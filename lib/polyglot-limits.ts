@@ -8,7 +8,7 @@ export const FILE_SIZE_LIMITS = {
   Video: 100 * 1024 * 1024, // 100MB
   ZIP: 100 * 1024 * 1024, // 100MB
   HTML: 1 * 1024 * 1024, // 1MB
-  Audio: 50 * 1024 * 1024, // 50MB (for any future audio types)
+  Audio: 50 * 1024 * 1024, // 50MB (MP3)
 } as const
 
 export const DEFAULT_LIMIT = 25 * 1024 * 1024
@@ -58,6 +58,7 @@ export const ALL_LIMITS: { type: string; limit: number }[] = [
   { type: "PDF", limit: FILE_SIZE_LIMITS.PDF },
   { type: "Image", limit: FILE_SIZE_LIMITS.Image },
   { type: "Video", limit: FILE_SIZE_LIMITS.Video },
+  { type: "Audio", limit: FILE_SIZE_LIMITS.Audio },
   { type: "ZIP", limit: FILE_SIZE_LIMITS.ZIP },
   { type: "HTML", limit: FILE_SIZE_LIMITS.HTML },
 ]
@@ -69,7 +70,7 @@ export const TYPE_COLORS: Record<string, string> = {
   video: "#0090FF",
   zip: "#F5A524",
   html: "#12A594",
-  audio: "#12A594",
+  audio: "#D6409F",
 }
 
 export const colorForType = (fileType: string): string =>

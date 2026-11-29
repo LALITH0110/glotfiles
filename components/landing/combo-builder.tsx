@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowRight, Check, FileText, ImageIcon, Video, Archive, Code2, Sparkles } from "lucide-react"
+import { ArrowRight, Check, FileText, ImageIcon, Video, Music, Archive, Code2, Sparkles } from "lucide-react"
 import {
   COMBOS,
   FORMATS,
@@ -16,6 +16,7 @@ const ICONS: Record<FormatKey, typeof FileText> = {
   pdf: FileText,
   image: ImageIcon,
   video: Video,
+  audio: Music,
   zip: Archive,
   html: Code2,
 }
@@ -43,7 +44,7 @@ export default function ComboBuilder() {
             <p className="text-[13px] text-zinc-400">{selected.length} selected</p>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-2.5">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-6 sm:gap-2.5">
             {FORMATS.map((format) => {
               const Icon = ICONS[format.key]
               const isOn = selected.includes(format.key)

@@ -1,6 +1,6 @@
 # glotfiles
 
-> Free browser-based tool that fuses a PDF, image, video, ZIP or HTML file into a
+> Free browser-based tool that fuses a PDF, image, video, MP3, ZIP or HTML file into a
 > single polyglot file: one set of bytes that stays valid in every one of those
 > formats at once. No account, no installs, and files are never stored.
 
@@ -21,7 +21,7 @@ To open a result as a different format, change the file extension.
 
 ## Limits
 
-PDF 50MB · Image 25MB · Video 100MB · ZIP 100MB · HTML 1MB.
+PDF 50MB · Image 25MB · Video 100MB · MP3 50MB · ZIP 100MB · HTML 1MB.
 Enforced in the browser before upload.
 
 ## Pages
@@ -34,10 +34,16 @@ Enforced in the browser before upload.
 - [ZIP + Video](https://www.glotfiles.dev/create/zip-mp4)
 - [Image + Video](https://www.glotfiles.dev/create/image-mp4)
 - [PDF + HTML](https://www.glotfiles.dev/create/pdf-html)
+- [HTML + ZIP](https://www.glotfiles.dev/create/html-zip)
+- [Image + Audio](https://www.glotfiles.dev/create/image-mp3)
+- [Audio + ZIP](https://www.glotfiles.dev/create/mp3-zip)
+- [PDF + Audio](https://www.glotfiles.dev/create/pdf-mp3)
 - [PDF + Video + ZIP](https://www.glotfiles.dev/create/pdf-video-zip)
 - [ZIP + Video + Image](https://www.glotfiles.dev/create/zip-video-image)
 - [Image + Video + PDF](https://www.glotfiles.dev/create/image-video-pdf)
 - [PDF + Video + Image + ZIP](https://www.glotfiles.dev/create/pdf-video-image-zip)
+- [Image + Video + ZIP + HTML](https://www.glotfiles.dev/create/image-video-zip-html)
+- [PDF + Image + Video + ZIP + HTML](https://www.glotfiles.dev/create/pdf-image-video-zip-html)
 - [Privacy and terms](https://www.glotfiles.dev/privacy-terms)
 
 ## Optional

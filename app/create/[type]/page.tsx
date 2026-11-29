@@ -55,6 +55,35 @@ const polyglotConfigs = {
     file4: { label: "ZIP File", accept: ".zip", type: "ZIP" },
     file5: { label: "HTML File", accept: ".html,.htm", type: "HTML" },
   },
+  // Same engine as the five-format combination, minus the PDF. Slot order is
+  // again the API contract: image, video, zip, html.
+  "image-video-zip-html": {
+    title: "Image + Video + ZIP + HTML Polyglot",
+    description: "Four-format polyglot with HTML embedded in an MP4 skip atom, no PDF required",
+    file1: { label: "Image File", accept: ".png,.jpg,.jpeg", type: "Image" },
+    file2: { label: "Video File", accept: ".mp4,.mov,.avi", type: "Video" },
+    file3: { label: "ZIP File", accept: ".zip", type: "ZIP" },
+    file4: { label: "HTML File", accept: ".html,.htm", type: "HTML" },
+  },
+  "image-mp3": {
+    title: "Image + Audio Polyglot",
+    description: "Combine an image with an MP3 audio file",
+    note: "Your MP3 is re-encoded to AAC so it can share the file with the image, which means the result plays as an .m4a rather than an .mp3.",
+    file1: { label: "Image File", accept: ".png,.jpg,.jpeg", type: "Image" },
+    file2: { label: "MP3 File", accept: ".mp3", type: "Audio" },
+  },
+  "mp3-zip": {
+    title: "Audio + ZIP Polyglot",
+    description: "Combine an MP3 audio file with a ZIP archive",
+    file1: { label: "MP3 File", accept: ".mp3", type: "Audio" },
+    file2: { label: "ZIP File", accept: ".zip", type: "ZIP" },
+  },
+  "pdf-mp3": {
+    title: "PDF + Audio Polyglot",
+    description: "Combine a PDF document with an MP3 audio file",
+    file1: { label: "PDF File", accept: ".pdf", type: "PDF" },
+    file2: { label: "MP3 File", accept: ".mp3", type: "Audio" },
+  },
   "zip-mp4": {
     title: "ZIP + Video Polyglot",
     description: "Merge a ZIP archive with an MP4 video file",

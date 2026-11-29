@@ -1,7 +1,7 @@
 // Single source of truth for the landing page: every polyglot combination the
 // generator supports, keyed by the route it maps to under /create/[type].
 
-export type FormatKey = "pdf" | "image" | "video" | "zip" | "html"
+export type FormatKey = "pdf" | "image" | "video" | "audio" | "zip" | "html"
 
 export interface Format {
   key: FormatKey
@@ -14,6 +14,7 @@ export const FORMATS: Format[] = [
   { key: "pdf", label: "PDF", ext: ".pdf", color: "#E5484D" },
   { key: "image", label: "Image", ext: ".png .jpg", color: "#8E4EC6" },
   { key: "video", label: "Video", ext: ".mp4 .mov", color: "#0090FF" },
+  { key: "audio", label: "Audio", ext: ".mp3", color: "#D6409F" },
   { key: "zip", label: "ZIP", ext: ".zip", color: "#F5A524" },
   { key: "html", label: "HTML", ext: ".html", color: "#12A594" },
 ]
@@ -91,6 +92,24 @@ export const COMBOS: Combo[] = [
     description: "A web page that unzips into the project it documents.",
   },
   {
+    id: "image-mp3",
+    formats: ["image", "audio"],
+    title: "Image + Audio",
+    description: "Cover art that plays the track when you press play.",
+  },
+  {
+    id: "mp3-zip",
+    formats: ["audio", "zip"],
+    title: "Audio + ZIP",
+    description: "A real MP3 that unzips into the files that go with it.",
+  },
+  {
+    id: "pdf-mp3",
+    formats: ["pdf", "audio"],
+    title: "PDF + Audio",
+    description: "A real MP3 that also opens as a readable document.",
+  },
+  {
     id: "pdf-video-zip",
     formats: ["pdf", "video", "zip"],
     title: "PDF + Video + ZIP",
@@ -113,6 +132,12 @@ export const COMBOS: Combo[] = [
     formats: ["pdf", "video", "image", "zip"],
     title: "PDF + Video + Image + ZIP",
     description: "The full stack: four valid formats in one set of bytes.",
+  },
+  {
+    id: "image-video-zip-html",
+    formats: ["image", "video", "zip", "html"],
+    title: "Image + Video + ZIP + HTML",
+    description: "Picture, footage, archive and web page in one file, no PDF needed.",
   },
   {
     id: "pdf-image-video-zip-html",

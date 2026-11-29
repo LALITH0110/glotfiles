@@ -53,7 +53,39 @@ export const TYPES_WITH_GUIDANCE = [
   "pdf-image",
   "image-mp4",
   "pdf-image-video-zip-html",
+  "image-video-zip-html",
+  "image-mp3",
+  "mp3-zip",
+  "pdf-mp3",
 ]
+
+/** One "As X:" line. */
+function Step({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <li className="flex gap-2">
+      <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-zinc-300" />
+      <span>
+        <strong className="font-medium text-zinc-900">{label}:</strong> {children}
+      </span>
+    </li>
+  )
+}
+
+/** The archive line shared by every combination whose ZIP isn't at byte zero. */
+const UnzipStep = () => (
+  <Step label="As ZIP">
+    rename to <Code>.zip</Code> and use Terminal: <Code>unzip filename.zip</Code>. macOS Archive
+    Utility may not open it.
+  </Step>
+)
+
+/** For the MP3 combinations, which carry the second format inside the ID3 tag. */
+const TagEditingNote = ({ what }: { what: string }) => (
+  <Step label="Note">
+    the {what} rides inside the MP3&apos;s tag, so editing the song&apos;s title or artwork in a
+    music app may remove it. Keep an untouched copy.
+  </Step>
+)
 
 export function hasTypeGuidance(type: string): boolean {
   return TYPES_WITH_GUIDANCE.includes(type)
@@ -185,6 +217,59 @@ export function TypeGuidance({ type }: { type: string }) {
               work for the server. Generation usually takes a minute or two.
             </span>
           </li>
+        </>
+      )}
+      {type === "image-video-zip-html" && (
+        <>
+          <Step label="As Video">
+            keep the <Code>.mp4</Code> extension it downloads with and open it in any video player.
+          </Step>
+          <Step label="As Image">
+            rename to <Code>.ico</Code> and open in any image viewer. The image is carried in the
+            icon header at the start of the file, so <Code>.png</Code> and <Code>.jpg</Code> will
+            not work here.
+          </Step>
+          <UnzipStep />
+          <Step label="As HTML">
+            rename to <Code>.html</Code> and open it in a browser.
+          </Step>
+        </>
+      )}
+      {type === "image-mp3" && (
+        <>
+          <Step label="As Audio">
+            keep the <Code>.m4a</Code> extension it downloads with and open it in any music or video
+            player.
+          </Step>
+          <Step label="As Image">
+            rename to <Code>.ico</Code> and open in any image viewer. <Code>.png</Code> and{" "}
+            <Code>.jpg</Code> will not work here.
+          </Step>
+          <Step label="Note">
+            the audio is re-encoded to AAC to share the file with the image, so this one is an{" "}
+            <Code>.m4a</Code>, not an <Code>.mp3</Code>.
+          </Step>
+        </>
+      )}
+      {type === "mp3-zip" && (
+        <>
+          <Step label="As Audio">
+            keep the <Code>.mp3</Code> extension it downloads with. It plays, seeks and reports its
+            length like the original.
+          </Step>
+          <UnzipStep />
+          <TagEditingNote what="archive" />
+        </>
+      )}
+      {type === "pdf-mp3" && (
+        <>
+          <Step label="As Audio">
+            keep the <Code>.mp3</Code> extension it downloads with and play it anywhere.
+          </Step>
+          <Step label="As PDF">
+            rename to <Code>.pdf</Code> and open in any PDF viewer.
+          </Step>
+          <TagEditingNote what="document" />
         </>
       )}
     </ul>

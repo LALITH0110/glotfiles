@@ -60,10 +60,16 @@ The frontend communicates with a separate backend API for file processing. The b
 | **PDF + Video** | 2 | MP4 | Documents that play as video |
 | **ZIP + Video** | 2 | MP4 | Archives that play as video |
 | **Image + Video** | 2 | MP4 | Images that play as video |
+| **HTML + ZIP** | 2 | HTML | Web pages that unzip into a project |
+| **Image + Audio** | 2 | M4A | Cover art that plays the track |
+| **Audio + ZIP** | 2 | MP3 | Songs that unzip into their files |
+| **PDF + Audio** | 2 | MP3 | Songs that open as a document |
 | **PDF + Video + ZIP** | 3 | MP4 | Triple-format files |
 | **ZIP + Video + Image** | 3 | MP4 | Triple-format files |
 | **Image + Video + PDF** | 3 | MP4 | Triple-format files |
-| **PDF + Video + Image + ZIP** | 4 | MP4 | Ultimate polyglot |
+| **PDF + Video + Image + ZIP** | 4 | MP4 | Quadruple-format files |
+| **Image + Video + ZIP + HTML** | 4 | MP4 | Quadruple-format files, no PDF |
+| **PDF + Image + Video + ZIP + HTML** | 5 | MP4 | Ultimate polyglot |
 
 ### File Size Limits
 
@@ -72,7 +78,9 @@ The frontend communicates with a separate backend API for file processing. The b
 | PDF | 50 MB | `.pdf` |
 | Images | 25 MB | `.png`, `.jpg`, `.jpeg` |
 | Videos | 100 MB | `.mp4`, `.mov`, `.avi` |
+| Audio | 50 MB | `.mp3` |
 | Archives | 100 MB | `.zip` |
+| HTML | 1 MB | `.html`, `.htm` |
 
 ---
 
