@@ -151,6 +151,46 @@ export const COMBO_EXPLAINERS: Record<string, ComboExplainer> = {
       "Building CTF challenges where each layer discovered reveals another",
     ],
   },
+  "image-video-zip-html": {
+    what: "An Image + Video + ZIP + HTML polyglot is one file that an image viewer opens as a picture, a media player plays as video, an archive tool extracts as a ZIP, and a browser renders as a web page. It is the five-format layout without the PDF, for when a document is the one thing you don't need.",
+    mechanism:
+      "The opening bytes are an icon header that doubles as a length-prefixed MP4 box players skip. The web page sits inside a skipped MP4 region, wrapped in comments so browsers render only the markup, with its character encoding declared near the top of the file where browsers look for it. The ZIP central directory is found by scanning backwards from the end.",
+    useCases: [
+      "Shipping a clip with its cover image, its source files and a page that explains them, as one download",
+      "Testing whether an upload pipeline classifies a file by its first signature or by everything in it",
+      "CTF challenges with four layers to uncover and no document among them",
+    ],
+  },
+  "image-mp3": {
+    what: "An Image + Audio polyglot shows a picture in an image viewer and plays a track in a music player. It is cover art that is also the song, rather than a song carrying its artwork as metadata.",
+    mechanism:
+      "The file opens with an icon header that is also a length-prefixed MP4 box, which players skip on their way to the audio. Because that trick lives in the MP4 container, the uploaded MP3 is re-encoded to AAC, and the result is an .m4a file.",
+    useCases: [
+      "Sharing a track and its artwork as a single file",
+      "Testing how media and image pipelines handle a file that is legitimately both",
+      "Forensics and CTF exercises built around audio containers",
+    ],
+  },
+  "mp3-zip": {
+    what: "An Audio + ZIP polyglot is a real MP3 that also extracts as a ZIP archive. It plays, seeks and reports its length exactly like the original track, and an unzip tool pulls out the files packed alongside it.",
+    mechanism:
+      "MP3 players skip the ID3 tag at the front of the file by its declared size, so the archive's files are carried there, in the frame ID3 defines for attached objects. Only the small central directory follows the audio, where ZIP tools look for it, and its offsets are rewritten to point back into the tag.",
+    useCases: [
+      "Releasing a track together with its stems, lyrics or project files",
+      "Testing whether an audio upload filter inspects tag contents or only the audio frames",
+      "CTF challenges hiding an archive inside a song",
+    ],
+  },
+  "pdf-mp3": {
+    what: "A PDF + Audio polyglot is a real MP3 that also opens as a PDF. Music players play the track untouched, and a PDF reader shows the document.",
+    mechanism:
+      "The PDF is carried as the first frame of the MP3's ID3 tag, which every player skips by its declared size. That puts the %PDF header within the first hundred bytes, where readers look for it, and a copy of the PDF trailer at the end of the file lets readers find its cross-reference table.",
+    useCases: [
+      "Shipping a recording with its transcript, liner notes or sheet music in one file",
+      "Testing whether a document filter looks beyond a file's audio signature",
+      "CTF challenges where a song turns out to be a document",
+    ],
+  },
 }
 
 export const getExplainer = (type: string): ComboExplainer | undefined =>

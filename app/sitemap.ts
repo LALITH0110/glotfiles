@@ -12,7 +12,7 @@ import { SITE_URL } from '@/lib/site'
  * its content, and the old sitemap's fabricated dates (one of which predated the
  * page's own existence) are exactly what this avoids.
  */
-const CONTENT_UPDATED = new Date('2026-07-26')
+const CONTENT_UPDATED = new Date('2026-11-28')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

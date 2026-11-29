@@ -26,6 +26,12 @@ const SIGNATURES: Signature[] = [
   { label: "MP4 / MOV video", offset: 4, bytes: [0x66, 0x74, 0x79, 0x70], color: "#0090FF" },
   { label: "WebP image", offset: 8, bytes: [0x57, 0x45, 0x42, 0x50], color: "#8E4EC6" },
   { label: "AVI video", offset: 8, bytes: [0x41, 0x56, 0x49, 0x20], color: "#0090FF" },
+  // An ID3v2 tag, or a bare MPEG-1/MPEG-2 Layer III frame header (with or without CRC)
+  { label: "MP3 audio", offset: 0, bytes: [0x49, 0x44, 0x33], color: "#D6409F" },
+  { label: "MP3 audio", offset: 0, bytes: [0xff, 0xfb], color: "#D6409F" },
+  { label: "MP3 audio", offset: 0, bytes: [0xff, 0xfa], color: "#D6409F" },
+  { label: "MP3 audio", offset: 0, bytes: [0xff, 0xf3], color: "#D6409F" },
+  { label: "MP3 audio", offset: 0, bytes: [0xff, 0xf2], color: "#D6409F" },
   { label: "HTML document", offset: 0, bytes: [0x3c, 0x21], color: "#12A594" },
   { label: "HTML document", offset: 0, bytes: [0x3c, 0x68], color: "#12A594" },
 ]

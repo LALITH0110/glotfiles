@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   // already in this title, so the template would render it twice.
   title: { absolute: "glotfiles: one file, every format" },
   description:
-    "Merge a PDF, image, video, ZIP or HTML file into a single file that stays valid in every one of those formats. No account, no installs, nothing stored.",
+    "Merge a PDF, image, video, MP3, ZIP or HTML file into a single file that stays valid in every one of those formats. No account, no installs, nothing stored.",
   alternates: { canonical: "/" },
 }
 

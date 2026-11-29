@@ -161,13 +161,11 @@ export default function PolyglotCreator({ config, type }: PolyglotCreatorProps) 
           // Server errors (5xx)
           throw new Error("SERVICE_UNAVAILABLE")
         } else {
-          // Client errors (4xx) - try to get specific error message
-          try {
-            const errorData = await response.json()
-            throw new Error(errorData.detail || "Failed to generate polyglot file")
-          } catch (jsonError) {
-            throw new Error("Failed to generate polyglot file")
-          }
+          // Client errors (4xx): show the server's message when it sent one. The
+          // throw has to sit outside the parse, or the catch swallows it.
+          const errorData = await response.json().catch(() => null)
+          const detail = typeof errorData?.detail === "string" ? errorData.detail : null
+          throw new Error(detail || "Failed to generate polyglot file")
         }
       }
 
